@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body { font-family: 'Inter', -apple-system, sans-serif; background: #0F0F12; color: #EDEDEF; }
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #2A2A30; border-radius: 3px; }
+
+.card {
+  background: linear-gradient(145deg, #161619 0%, #1A1A1E 100%);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+}
+
+.card-hover { transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); }
+.card-hover:hover { transform: translateY(-2px); border-color: rgba(99, 102, 241, 0.3); box-shadow: 0 8px 32px rgba(99, 102, 241, 0.1); }
+
+.btn-primary {
+  background: linear-gradient(135deg, #6366F1 0%, #4F46E5 100%);
+  color: white; padding: 12px 24px; border-radius: 12px; font-weight: 500; font-size: 14px;
+  transition: all 0.2s ease; border: none; cursor: pointer;
+}
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(99, 102, 241, 0.4); }
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.04); color: #EDEDEF; padding: 12px 24px; border-radius: 12px;
+  font-weight: 500; font-size: 14px; transition: all 0.2s ease; border: 1px solid rgba(255, 255, 255, 0.08); cursor: pointer;
+}
+.btn-secondary:hover { background: rgba(255, 255, 255, 0.08); }
+
+.input-field {
+  width: 100%; padding: 14px 16px; background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; color: #EDEDEF; font-size: 14px;
+  transition: all 0.2s ease; outline: none;
+}
+.input-field:hover { border-color: rgba(129, 140, 248, 0.35); }
+.input-field:focus { border-color: #6366F1; background: rgba(99, 102, 241, 0.05); box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1); }
+.input-field::placeholder { color: #71717A; }
+
+select.input-field {
+  background-color: #17171C;
+  color: #F4F4F5;
+  color-scheme: dark;
+}
+select.input-field option {
+  background-color: #161619;
+  color: #F4F4F5;
+}
+select.input-field option:disabled {
+  color: #A1A1AA;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+.animate-fadeIn { animation: fadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+
+.shadow-glow { box-shadow: 0 0 20px rgba(99, 102, 241, 0.3); }
